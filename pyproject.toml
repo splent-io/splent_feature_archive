@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_archive"
-version = "0.0.1"
+version = "0.1.0"
 readme = "README.md"
 requires-python = ">=3.13"
 
@@ -23,34 +23,33 @@ exclude = ["*.tests", "*.tests.*"]
 [tool.splent]
 cli_version = "1.15.0"
 
-# ── Feature Contract ──────────────────────────────────────────────────────────
-# Declares what this feature provides to and requires from the product.
-# Used by `splent feature:check` and `splent product:derive` for validation.
+# ── Feature Contract (auto-generated) ────────────────────────────────────────
+# Do not edit manually — re-run `splent feature:contract --write` to refresh.
+# Preserved across refreshes: description, category, tags, env, and
+# requires.features_manual (dependencies invisible to static analysis).
 [tool.splent.contract]
 description = "archive feature"
+archetype = "config"
 
 [tool.splent.contract.provides]
-# Routes exposed by this feature
-routes = ["/archive"]
-# Blueprint names registered into Flask
-blueprints = ["archive_bp"]
-# SQLAlchemy models introduced by this feature
-models = []
-# CLI commands added by this feature
-commands = []
+routes     = []
+blueprints = []
+models     = []
+commands   = []
+hooks      = ["layout.nav"]
+services   = []
+signals    = []
+translations = []
+docker     = []
 
 [tool.splent.contract.requires]
-# Other SPLENT features this feature depends on (e.g. ["auth", "mail"])
 features = []
-# Environment variables this feature expects to be set
-env_vars = []
+env_vars = ["ARCHIVE_DIR", "ARCHIVE_PATH"]
+signals  = []
 
-# ── Extension points ──────────────────────────────────────────────────────────
-# Declares what other features can override or extend via refinement.
-# See: splent feature:xray
 [tool.splent.contract.extensible]
-services = []
-templates = []
-models = []
-hooks = []
-routes = false
+services  = []
+templates = ["archive/index.html"]
+models    = []
+hooks     = ["layout.nav"]
+routes    = false
