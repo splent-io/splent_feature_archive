@@ -2,10 +2,12 @@
 
 Shown only when there is an archive to show, so a product that installs
 this feature and never imports an old wiki does not advertise an empty
-link.
+link, and only when the product wants the archive to be a section of the
+site at all: ARCHIVE_NAV=false keeps it reachable from the pages that
+reference it without offering the header a flat list of everything.
 """
 
-from flask import url_for
+from flask import current_app, url_for
 from flask_babel import gettext as _
 from werkzeug.routing import BuildError
 
@@ -15,6 +17,8 @@ from splent_io.splent_feature_archive.routes import archive_root
 
 
 def archive_nav_link():
+    if not current_app.config.get("ARCHIVE_NAV", True):
+        return ""
     if archive_root() is None:
         return ""
     try:
