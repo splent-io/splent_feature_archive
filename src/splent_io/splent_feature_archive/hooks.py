@@ -7,7 +7,7 @@ site at all: ARCHIVE_NAV=false keeps it reachable from the pages that
 reference it without offering the header a flat list of everything.
 """
 
-from flask import current_app, url_for
+from flask import url_for
 from flask_babel import gettext as _
 from werkzeug.routing import BuildError
 
@@ -17,7 +17,11 @@ from splent_io.splent_feature_archive.routes import archive_root
 
 
 def archive_nav_link():
-    if not current_app.config.get("ARCHIVE_NAV", True):
+    # Through the resolver: the switch is in the admin panel, and reading
+    # the environment alone would ignore whatever was set there.
+    from splent_framework.settings.settings_schema import setting_value
+
+    if not setting_value("archive", "nav"):
         return ""
     if archive_root() is None:
         return ""
