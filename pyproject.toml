@@ -56,3 +56,13 @@ templates = ["archive/index.html"]
 models    = []
 hooks     = ["layout.nav"]
 routes    = false
+
+# ── Configuration ─────────────────────────────────────────────────────────
+[tool.splent.config]
+# Where the archive is served and where its files are kept.
+ARCHIVE_PATH = "archivo"
+ARCHIVE_DIR = "archive"
+# Whether the archive appears in the public menu. A product whose archive
+# is worth keeping and not worth advertising turns this off without
+# uninstalling the feature.
+ARCHIVE_NAV = true
