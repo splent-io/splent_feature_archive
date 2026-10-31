@@ -10,24 +10,8 @@ def init_feature(app):
     # a value typed here would appear to do nothing until a restart.
     from splent_framework.settings.settings_schema import register_settings
 
-    register_settings(
-        "archive",
-        "Archive",
-        [
-            {
-                "key": "nav",
-                "env": "ARCHIVE_NAV",
-                "type": "bool",
-                "default": "1",
-                "label": "Show the archive in the menu",
-                "help": (
-                    "Turning it off keeps every link into the archive "
-                    "working; it only stops advertising it."
-                ),
-            },
-        ],
-        icon="archive",
-    )
+    # The field is ARCHIVE_NAV's, the one runtime parameter of the schema.
+    register_settings("archive", "Archive", icon="archive")
 
 
 def inject_context_vars(app):

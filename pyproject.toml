@@ -11,6 +11,7 @@ license = "LGPL-3.0-or-later"
 license-files = ["COPYING", "COPYING.LESSER"]
 
 dependencies = [
+    "splent_framework>=1.30.0",
 ]
 
 [tool.setuptools]
@@ -60,3 +61,8 @@ ARCHIVE_DIR = "archive"
 # is worth keeping and not worth advertising turns this off without
 # uninstalling the feature.
 ARCHIVE_NAV = true
+
+[tool.splent.config_schema]
+ARCHIVE_PATH = { type = "str", bind = "derivation", help = "The word the archive is served under, the one the replaced site's links already use." }
+ARCHIVE_DIR = { type = "str", bind = "deploy", help = "The directory the archive was built into, outside the application. Empty means no archive, and its pages answer 404." }
+ARCHIVE_NAV = { type = "bool", bind = "runtime", label = "Show the archive in the menu", help = "Turning it off keeps every link into the archive working; it only stops advertising it." }
