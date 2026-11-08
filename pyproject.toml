@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_archive"
-version = "0.3.1"
+version = "0.4.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -32,7 +32,7 @@ archetype = "light"
 [tool.splent.contract.provides]
 routes     = ["/<ARCHIVE_PATH>/", "/<ARCHIVE_PATH>/<path:relative_path>"]
 routes_manual = ["/<ARCHIVE_PATH>/", "/<ARCHIVE_PATH>/<path:relative_path>"]
-blueprints = []
+blueprints = ["archive_bp"]
 models     = []
 commands   = []
 hooks      = ["layout.nav"]
@@ -51,7 +51,7 @@ services  = []
 templates = ["archive/index.html"]
 models    = []
 hooks     = ["layout.nav"]
-routes    = false
+routes    = true
 
 [tool.splent.config]
 # Where the archive is served and where its files are kept.
