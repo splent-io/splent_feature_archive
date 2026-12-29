@@ -21,4 +21,3 @@ msgstr ""
 #: src/splent_io/splent_feature_archive/hooks.py:33
 msgid "Archive"
 msgstr "Archivo"
-
